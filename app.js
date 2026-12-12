@@ -74,8 +74,10 @@ $('search').oninput = renderMembers;
 function card(id) {
   const box = el('div', 'box'), title = el('p'), note = el('p', 'mut'), row = el('div', 'row');
   const field = text => { const label = el('label', null, text), input = el('input'); label.append(input); row.append(label); return input; };
-  const cs = field('Call sign'), rank = field('Grad');
-  cs.maxLength = 16; rank.maxLength = 30; rank.setAttribute('list', 'ranks');
+  const cs = field('Call sign');
+  cs.maxLength = 16;
+  const rankLabel = el('label', null, 'Grad'), rank = $('e-rank').cloneNode(true);
+  rank.removeAttribute('id'); rank.value = ''; rankLabel.append(rank); row.append(rankLabel);
   cs.oninput = () => cs.dataset.dirty = '1';
   const ok = el('button', 'main', 'Aprobă'), no = el('button', 'danger', 'Respinge');
   ok.onclick = async () => {
